@@ -1,0 +1,23 @@
+# Brand-Context-Protocol/website CODEOWNERS (Option 1 Auto Lane)
+# Last matching pattern wins. Fail-closed default: public site pages, immutable spec pages,
+# synced schemas, self-BCP files, build scripts, and CI require @Bruiserhq.
+* @Bruiserhq
+
+# --- Tier 0: Internal Guides, Docs & Unit Tests (unassigned so encoded-reviewer[bot] can approve) ---
+/AGENTS.md
+/README.md
+/scripts/sync-spec.test.mjs
+
+# --- Tier 3: Public Website, Immutable Spec Pages, Schemas, Self-BCP & CI (Permanent Human Gate) ---
+/src/** @Bruiserhq
+/public/** @Bruiserhq
+/scripts/sync-spec.mjs @Bruiserhq
+/scripts/same-version-corrections.json @Bruiserhq
+/scripts/validate-bcp.mjs @Bruiserhq
+/scripts/check-live-bcp.mjs @Bruiserhq
+/scripts/build-sitemap.mjs @Bruiserhq
+/scripts/spec-discovery.mjs @Bruiserhq
+/.github/** @Bruiserhq
+/astro.config.mjs @Bruiserhq
+/package.json @Bruiserhq
+/package-lock.json @Bruiserhq
