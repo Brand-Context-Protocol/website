@@ -1,8 +1,8 @@
 ---
-bcp_version: "1.1.0"
+bcp_version: "2.0.1"
 file_type: voice
 parent: https://registry.brandcontextprotocol.dev/brand-context-protocol/.well-known/brand.md
-last_updated: 2026-09-23
+last_updated: 2026-12-16
 ---
 
 # Voice
@@ -18,7 +18,7 @@ The protocol speaks in two registers, and the register is set by the surface, no
 
 - **Precise.** Versions are dated. Changes are logged. Requirements are normative or they are not stated.
 - **Plain.** The protocol is explained in terms of files, paths, and HTTP. A reader should be able to publish a conforming BCP after one read.
-- **Honest about status.** Open questions are published as open questions (spec/hypotheses.md). Draft status is stated as draft. Adoption is described as voluntary.
+- **Honest about status.** Open questions are published as open questions (spec/hypotheses.md). Specification status is stated plainly (Current for published specifications, Draft for open proposals). Adoption is described as voluntary.
 
 ## Vocabulary
 
@@ -28,15 +28,15 @@ prefer:
   - "open specification"
   - "machine-readable brand context"
   - "well-known location"
-  - "producer" (the brand publishing)
-  - "consumer" (the agent reading)
-  - "core package" and "extension layers"
+  - "producer (the brand publishing)"
+  - "consumer (the agent reading)"
+  - "core package and extension layers"
   - "Complete first. Enrich later."
 
 avoid:
-  - "platform" (BCP is a file format and conventions, not a platform)
-  - "product" (the protocol is not a product)
-  - "guarantee" (consumption is voluntary; the spec does not promise adoption)
+  - "platform (BCP is a file format and conventions, not a platform)"
+  - "product (the protocol is not a product)"
+  - "guarantee (consumption is voluntary; the spec does not promise adoption)"
 ```
 
 ## Style rules

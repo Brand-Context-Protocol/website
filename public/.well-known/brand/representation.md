@@ -1,8 +1,8 @@
 ---
-bcp_version: "1.1.0"
+bcp_version: "2.0.1"
 file_type: representation
 parent: https://registry.brandcontextprotocol.dev/brand-context-protocol/.well-known/brand.md
-last_updated: 2026-09-23
+last_updated: 2026-12-16
 ---
 
 # Representation

@@ -13,6 +13,7 @@ const paths = [
   "/.well-known/brand/claims.md",
   "/.well-known/brand/representation.md",
   "/.well-known/brand/visual.md",
+  "/.well-known/brand/onboarding.md",
 ];
 
 async function fetchBytes(url) {
@@ -66,4 +67,4 @@ for (const name of ["x-verified-at", "x-verification-last-checked-at", "x-verifi
   if (!value || Number.isNaN(Date.parse(value))) throw new Error(`${name} must contain a valid timestamp`);
 }
 
-console.log("Protocol BCP is byte-identical, signature-valid, and DNS verified across all 8 files.");
+console.log("Protocol BCP is byte-identical, signature-valid, and DNS verified across all 9 files.");
