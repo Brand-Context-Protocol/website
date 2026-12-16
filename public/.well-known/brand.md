@@ -21,14 +21,17 @@ daughter_files:
   visual: https://registry.brandcontextprotocol.dev/brand-context-protocol/.well-known/brand/visual.md
   onboarding: https://registry.brandcontextprotocol.dev/brand-context-protocol/.well-known/brand/onboarding.md
 source_coverage:
-  status: complete
+  status: partial
   sources:
     - "https://github.com/Brand-Context-Protocol/spec/blob/main/SPEC.md"
     - "https://github.com/Brand-Context-Protocol/spec/blob/main/GOVERNANCE.md"
     - "https://github.com/Brand-Context-Protocol/spec/blob/main/README.md"
     - "https://brandcontextprotocol.dev"
-  gaps: []
-  research_refreshed: true
+  gaps:
+    - "No public adoption counts or third-party benchmark metrics are verified in claims.md."
+    - "No formal trademark naming policy is published in representation.md."
+    - "No separate horizontal wordmark, imagery, illustration, or motion guidance is published in visual.md."
+  research_refreshed: false
 ---
 
 # Brand Context Protocol

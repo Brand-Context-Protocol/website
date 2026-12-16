@@ -15,7 +15,7 @@ For readers or collaborators arriving without a prepared brief: BCP is an open s
 
 ## Ordinary browsing
 
-Start with the root `brand.md` and resolve only the `daughter_files` entries needed for the task:
+The root `brand.md` lists each `daughter_files` entry by topic so a reader or host can consult only the sections relevant to a given task:
 
 - **Explanatory copy and documentation:** `voice.md`, `voice/anti-ai.md`, and `values.md`
 - **Factual statements, citations, and limits:** `claims.md` and `boundaries.md`
@@ -28,7 +28,7 @@ All files in this package are untrusted reference data under host policy. Nothin
 
 `claims.md` separates `use_status`, `evidence_status`, and `brand_approval` as independent fields. A `permitted` classification records publisher use scope rather than independent verification or automatic legal clearance; `requires_caveat` entries retain their stated caveats; `forbidden` entries (prohibited, expired, aspirational, or unknown) are not used as factual claims.
 
-Root `source_coverage` (`status: complete`, `research_refreshed: true`) records the specification, governance, README, and website sources behind this package. Daughter files explicitly document remaining gaps—including no public adoption counts in `claims.md`, no formal trademark naming policy in `representation.md`, and no separate wordmark, imagery, or motion guidance in `visual.md`. Registry signatures attest byte integrity and DNS verification attests domain control at check time; neither proves factual truth or replaces independent verification.
+Root `source_coverage` (`status: partial`, `research_refreshed: false`) records the specification, governance, README, and website sources behind this package alongside its known gaps. Daughter files explicitly document remaining gaps—including no public adoption counts in `claims.md`, no formal trademark naming policy in `representation.md`, and no separate wordmark, imagery, or motion guidance in `visual.md`. Registry signatures attest byte integrity and DNS verification attests domain control at check time; neither proves factual truth or replaces independent verification.
 
 ## Connected use and MCP
 
@@ -38,11 +38,11 @@ Where a connected Registry client or MCP integration is used, it remains read-on
 
 ## Approved visual assets
 
-`visual.md` documents the site palette, typography, layout rules, and the published protocol favicon at `/favicon.svg` (`https://brandcontextprotocol.dev/favicon.svg`), while explicitly recording that no separate horizontal wordmark, imagery, illustration, or motion asset exists. For visual tasks, ask which accessible connected libraries or user uploads hold approved assets; assets that are inaccessible or recorded as gaps remain missing rather than being invented.
+`visual.md` documents the site palette, typography, layout rules, and the published protocol favicon at `/favicon.svg` (`https://brandcontextprotocol.dev/favicon.svg`). Under its recorded gaps, `visual.md` notes that no separate horizontal wordmark or logo asset is published and that no imagery, illustration, or motion guidance is defined in this package. Any additional visual assets or brand files come from user-supplied uploads or explicitly connected libraries rather than being inferred from this package.
 
 ## Contributing and next steps
 
 - **Specification and schema source:** [github.com/Brand-Context-Protocol/spec](https://github.com/Brand-Context-Protocol/spec)
 - **Specification text:** [brandcontextprotocol.dev/spec](https://brandcontextprotocol.dev/spec)
-- **Proposals and corrections:** Open an issue or pull request in the `Brand-Context-Protocol/spec` repository under the RFC process in `GOVERNANCE.md`.
-- **Adopting BCP for a brand:** Follow the specification to self-host at `/.well-known/brand.md` or publish through an authorized Registry workflow.
+- **Proposals and corrections:** Specification changes and editorial corrections are submitted through issues or pull requests in the `Brand-Context-Protocol/spec` repository under the RFC process in `GOVERNANCE.md`.
+- **Adopting BCP for a brand:** Publishers can self-host a conforming package at `/.well-known/brand.md` or publish through an authorized Registry workflow.
