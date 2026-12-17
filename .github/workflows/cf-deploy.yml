@@ -1,0 +1,66 @@
+name: Cloudflare Pages Deploy
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+concurrency:
+  group: cf-deploy-main
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run verify
+      - name: Check Cloudflare deployment credentials
+        id: cf_creds
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "${CLOUDFLARE_API_TOKEN:-}" ] && [ -n "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipping Cloudflare Pages production deploy until CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets are configured."
+          fi
+      - name: Deploy production to Cloudflare Pages
+        if: steps.cf_creds.outputs.configured == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4.72.0 pages deploy dist \
+            --project-name=bcp-official-site \
+            --branch=main \
+            --commit-dirty=true
+      - name: Verify live production site
+        if: steps.cf_creds.outputs.configured == 'true'
+        run: |
+          sleep 10
+          home_code=$(curl -sS -o /dev/null -w "%{http_code}" https://brandcontextprotocol.dev/)
+          test "$home_code" = "200" || { echo "Expected 200 on /, got $home_code"; exit 1; }
+
+          spec_headers=$(curl -sS -D - -o /dev/null https://brandcontextprotocol.dev/spec/)
+          echo "$spec_headers" | head -n 1 | grep -q "302" || { echo "Expected 302 on /spec/"; echo "$spec_headers"; exit 1; }
+          echo "$spec_headers" | grep -iq "^location: .*\/spec\/v2\.0\.1\/" || { echo "Expected /spec/v2.0.1/ Location header"; echo "$spec_headers"; exit 1; }
+
+          schema_headers=$(curl -sS -D - -o /dev/null https://brandcontextprotocol.dev/schema/2.0/frontmatter.schema.json)
+          echo "$schema_headers" | head -n 1 | grep -q "200" || { echo "Expected 200 on /schema/2.0/frontmatter.schema.json"; echo "$schema_headers"; exit 1; }
+          echo "$schema_headers" | grep -iq "^content-type: .*application/schema+json" || { echo "Expected application/schema+json Content-Type"; echo "$schema_headers"; exit 1; }
+
+          npm run check:bcp:live
