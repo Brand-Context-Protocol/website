@@ -1,8 +1,8 @@
 ---
-bcp_version: "1.1.0"
+bcp_version: "2.0.1"
 file_type: values
 parent: https://registry.brandcontextprotocol.dev/brand-context-protocol/.well-known/brand.md
-last_updated: 2026-09-23
+last_updated: 2026-12-16
 ---
 
 # Values
@@ -15,11 +15,11 @@ The required core is markdown with YAML frontmatter. A person can write a confor
 
 ## 2. Complete first. Enrich later.
 
-A small required core, then optional enrichment. A core-complete BCP is the root plus six canonical daughters. Manifests, checksums, design tokens, and assets come after, if at all. The spec blesses them without requiring them.
+A small required core, then optional enrichment. A core-complete 2.0 BCP is the root plus seven canonical daughters (`voice.md`, `values.md`, `boundaries.md`, `claims.md`, `representation.md`, `visual.md`, and `onboarding.md`). Manifests, checksums, design tokens, and assets come after, if at all. The spec blesses them without requiring them.
 
 ## 3. Explicit evolution
 
-Versioned changes distinguish additive extensions from changed semantics. The 1.1.0 cut makes the untrusted-data boundary normative; older imperative blocks remain readable as data, not instructions. The change log records that migration rather than describing it as an additive-only correction.
+Versioned changes distinguish additive extensions from changed semantics. The 1.1.0 cut made the untrusted-data boundary normative, and 2.0 adds required `onboarding.md`, root `source_coverage`, independent claim dimensions, and rejection of `agent_first_action` in new packages while keeping historical publications readable under their original contracts. The change log records those migrations rather than describing them as additive-only corrections.
 
 ## 4. No required vendor
 

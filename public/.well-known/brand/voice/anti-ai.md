@@ -1,7 +1,7 @@
 ---
-bcp_version: "1.1.0"
+bcp_version: "2.0.1"
 file_type: anti_ai
-last_updated: 2026-09-23
+last_updated: 2026-12-16
 parent: https://registry.brandcontextprotocol.dev/brand-context-protocol/.well-known/brand/voice.md
 ---
 
@@ -11,10 +11,10 @@ Language patterns the protocol authors prefer to avoid because they read as mach
 
 ```yaml
 brand_additions:
-  - pattern: "revolutionary" / "game-changing"
+  - pattern: "revolutionary / game-changing"
     type: phrase
     rationale: "BCP is a plumbing standard, not a breakthrough. Describe what it does, not how exciting it is."
-  - pattern: "seamlessly" / "effortlessly"
+  - pattern: "seamlessly / effortlessly"
     type: phrase
     rationale: "The protocol requires publishing a real file tree and keeping it current. Nothing about that is effortless; don't imply otherwise."
   - pattern: "unlock the power of your brand"
