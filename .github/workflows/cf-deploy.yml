@@ -63,4 +63,5 @@ jobs:
           echo "$schema_headers" | head -n 1 | grep -q "200" || { echo "Expected 200 on /schema/2.0/frontmatter.schema.json"; echo "$schema_headers"; exit 1; }
           echo "$schema_headers" | grep -iq "^content-type: .*application/schema+json" || { echo "Expected application/schema+json Content-Type"; echo "$schema_headers"; exit 1; }
 
-          npm run check:bcp:live
+          bcp_body=$(curl -fsS https://brandcontextprotocol.dev/.well-known/brand.md)
+          echo "$bcp_body" | grep -q 'bcp_version: "2.0.1"' || { echo "Expected bcp_version 2.0.1 in /.well-known/brand.md"; exit 1; }
