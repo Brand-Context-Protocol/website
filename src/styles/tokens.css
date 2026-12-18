@@ -1,0 +1,200 @@
+/* =============================================================================
+   Brand Context Protocol website: design tokens
+   Vendored from the Encoded Brands design system tokens (--ec-*), as published
+   in Encoded Brands' visual.md. Licensed display binaries are not included:
+   display type maps to Inter here, and labels and code use Geist Mono. Both
+   load from Google Fonts in Layout.astro.
+
+   Edges are drawn with inset rings. There are no offset drop shadows.
+   ========================================================================== */
+
+:root {
+  /* ── Primitive · neutral ramp ─────────────────────────────────────── */
+  --ec-neutral-0: #ffffff;
+  --ec-neutral-50: #f7f7f7;
+  --ec-neutral-100: #f0f0f0;
+  --ec-neutral-150: #e7e7e7;
+  --ec-neutral-200: #d6d6d6;
+  --ec-neutral-300: #b8b8b8;
+  --ec-neutral-400: #8d8d8d;
+  --ec-neutral-500: #666666;
+  --ec-neutral-600: #4a4a4a;
+  --ec-neutral-700: #292828;
+  --ec-neutral-800: #1a1a1a;
+  --ec-neutral-900: #0d0d0d;
+  --ec-neutral-1000: #000000;
+
+  /* ── Primitive · International Orange ─────────────────────────────── */
+  --ec-orange-50: #fff2eb;
+  --ec-orange-100: #ffe0d1;
+  --ec-orange-300: #ff9b6b;
+  --ec-orange-500: #ff4f00;
+  --ec-orange-600: #e64700;
+  --ec-orange-700: #b83900;
+  --ec-orange-900: #5c1d00;
+  --ec-orange-500-12: rgba(255, 79, 0, .1216);
+
+  /* ── Primitive · green (Registry trust) ───────────────────────────── */
+  --ec-green-100: #ddf8e8;
+  --ec-green-500: #22a65a;
+  --ec-green-700: #13713b;
+
+  /* ── Semantic · surface ───────────────────────────────────────────── */
+  --ec-bg-page: #ffffff;
+  --ec-bg-inverse: #1a1a1a;
+  --ec-surface: #ffffff;
+  --ec-surface-subtle: #f7f7f7;
+  --ec-surface-muted: #f0f0f0;
+  --ec-surface-strong: #1a1a1a;
+  --ec-surface-accent: #ff4f00;
+  --ec-surface-accent-subtle: #fff2eb;
+  --ec-surface-scrim: rgba(0, 0, 0, .45);
+
+  /* ── Semantic · text ──────────────────────────────────────────────── */
+  --ec-text-primary: #1a1a1a;
+  --ec-text-strong-secondary: #292828;
+  --ec-text-secondary: #666666;
+  --ec-text-tertiary: #8d8d8d;
+  --ec-text-inverse: #ffffff;
+  --ec-text-inverse-muted: rgba(255, 255, 255, .8);
+  --ec-text-accent: #ff4f00;
+  --ec-text-on-accent: #ffffff;
+
+  /* ── Semantic · line ──────────────────────────────────────────────── */
+  --ec-border-hairline: rgba(26, 26, 26, .03);
+  --ec-border-subtle: rgba(26, 26, 26, .1);
+  --ec-border-default: #e7e7e7;
+  --ec-border-strong: #d6d6d6;
+  --ec-border-inverse: rgba(255, 255, 255, .14);
+  --ec-divider: rgba(26, 26, 26, .2);
+
+  /* ── Semantic · action ────────────────────────────────────────────── */
+  --ec-action-primary: #ff4f00;
+  --ec-action-primary-hover: #e64700;
+  --ec-action-primary-press: #b83900;
+  --ec-action-on-primary: #ffffff;
+  --ec-action-secondary: #f0f0f0;
+  --ec-action-secondary-hover: #e7e7e7;
+  --ec-action-on-secondary: #1a1a1a;
+  --ec-focus-ring: #ff4f00;
+
+  /* ── Semantic · code surfaces ─────────────────────────────────────── */
+  --ec-code-bg: #1a1a1a;
+  --ec-code-bg-light: #f7f7f7;
+  --ec-code-fg: rgba(255, 255, 255, .88);
+  --ec-code-fg-light: #1a1a1a;
+  --ec-code-key: #ff9b6b;
+  --ec-code-key-light: #b83900;
+  --ec-code-string: #ffffff;
+  --ec-code-string-light: #1a1a1a;
+  --ec-code-value: #22a65a;
+  --ec-code-value-light: #13713b;
+  --ec-code-punct: rgba(255, 255, 255, .4);
+  --ec-code-punct-light: #8d8d8d;
+  --ec-code-comment: rgba(255, 255, 255, .35);
+  --ec-code-comment-light: #8d8d8d;
+  --ec-code-heading: #ff4f00;
+  --ec-code-gutter: rgba(255, 255, 255, .22);
+  --ec-code-gutter-light: #b8b8b8;
+
+  /* ── Semantic · Registry trust ladder ─────────────────────────────── */
+  --ec-trust-available-bg: #f7f7f7;
+  --ec-trust-available-fg: #8d8d8d;
+  --ec-trust-claimed-bg: #e7e7e7;
+  --ec-trust-claimed-fg: #1a1a1a;
+  --ec-trust-verified-bg: #ddf8e8;
+  --ec-trust-verified-fg: #13713b;
+  --ec-trust-verified-dot: #22a65a;
+  --ec-trust-certified-bg: #1a1a1a;
+  --ec-trust-certified-fg: #ffffff;
+
+  /* ── Typography ───────────────────────────────────────────────────── */
+  --ec-font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --ec-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --ec-font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --ec-weight-light: 300;
+  --ec-weight-regular: 400;
+  --ec-weight-medium: 500;
+  --ec-weight-semibold: 600;
+  --ec-weight-bold: 700;
+
+  /* Display and headings (Inter 500, tight tracking) */
+  --ec-display-xl-size: 86px;  --ec-display-xl-lh: 86px;  --ec-display-xl-ls: -3.44px;
+  --ec-display-lg-size: 56px;  --ec-display-lg-lh: 60px;  --ec-display-lg-ls: -2.24px;
+  --ec-h1-size: 54px;          --ec-h1-lh: 59.4px;        --ec-h1-ls: -2.16px;
+  --ec-h2-size: 43px;          --ec-h2-lh: 46px;          --ec-h2-ls: -1.8px;
+  --ec-h3-size: 32px;          --ec-h3-lh: 36px;          --ec-h3-ls: -1px;
+  --ec-h4-size: 24px;          --ec-h4-lh: 28px;          --ec-h4-ls: -0.5px;
+  --ec-h5-size: 20px;          --ec-h5-lh: 28px;          --ec-h5-ls: -0.4px;
+  --ec-h6-size: 18px;          --ec-h6-lh: 24px;          --ec-h6-ls: -0.2px;
+
+  /* Body (Inter) */
+  --ec-body-lg-size: 18px;     --ec-body-lg-lh: 28px;
+  --ec-body-size: 16px;        --ec-body-lh: 24px;
+  --ec-body-md-size: 15px;     --ec-body-md-lh: 22.5px;
+  --ec-body-sm-size: 14px;     --ec-body-sm-lh: 21px;
+  --ec-body-xs-size: 14px;     --ec-body-xs-lh: 19.6px;   --ec-body-xs-ls: 0.28px;
+  --ec-caption-size: 12px;     --ec-caption-lh: 16.8px;   --ec-caption-ls: 0.12px;
+
+  /* Labels (Geist Mono) */
+  --ec-label-size: 12px;       --ec-label-lh: 19.2px;     --ec-label-ls: 0;
+  --ec-label-sm-size: 11px;    --ec-label-sm-lh: 11px;    --ec-label-sm-ls: 1px;
+  --ec-label-xs-size: 10px;    --ec-label-xs-lh: 10px;    --ec-label-xs-ls: 1px;
+
+  /* ── Spacing ──────────────────────────────────────────────────────── */
+  --ec-space-0: 0px;
+  --ec-space-1: 4px;
+  --ec-space-2: 8px;
+  --ec-space-2-5: 10px;
+  --ec-space-3: 12px;
+  --ec-space-4: 16px;
+  --ec-space-5: 20px;
+  --ec-space-6: 24px;
+  --ec-space-8: 32px;
+  --ec-space-10: 40px;
+  --ec-space-12: 48px;
+  --ec-space-16: 64px;
+  --ec-space-20: 80px;
+  --ec-space-30: 120px;
+  --ec-shell-inset: 12px;
+
+  /* ── Shape ────────────────────────────────────────────────────────── */
+  --ec-radius-status: 4px;   /* status chips */
+  --ec-radius-xs: 5px;       /* buttons */
+  --ec-radius-md: 10px;      /* cards, nav bar, code */
+  --ec-radius-lg: 14px;      /* inner wells */
+  --ec-radius-xl: 20px;      /* shell panels, hero, footer */
+
+  --ec-control-sm: 34px;
+  --ec-control-md: 44px;
+  --ec-control-lg: 51px;
+
+  --ec-focus-width: 2px;
+
+  /* Inset rings only. No offset drop shadows. */
+  --ec-ring-subtle: inset 0 0 0 1px rgba(26, 26, 26, .1);
+  --ec-ring-default: inset 0 0 0 1px #e7e7e7;
+  --ec-ring-strong: inset 0 0 0 1px #d6d6d6;
+  --ec-ring-inverse: inset 0 0 0 1px rgba(255, 255, 255, .14);
+  --ec-shadow-none: none;
+
+  /* ── Measure ──────────────────────────────────────────────────────── */
+  --ec-wrap-max: 1300px;
+  --ec-wrap-narrow: 1060px;
+  --ec-reading-max: 860px;
+
+  /* ── Motion ───────────────────────────────────────────────────────── */
+  --ec-duration-fast: 120ms;
+  --ec-duration-base: 180ms;
+  --ec-duration-slow: 320ms;
+  --ec-ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --ec-ease-out: cubic-bezier(0, 0, .2, 1);
+  --ec-transition-color: color var(--ec-duration-fast) var(--ec-ease-standard), background-color var(--ec-duration-fast) var(--ec-ease-standard), border-color var(--ec-duration-fast) var(--ec-ease-standard), box-shadow var(--ec-duration-fast) var(--ec-ease-standard);
+
+  /* ── Legacy alias ─────────────────────────────────────────────────── */
+  /* Published spec pages (src/pages/spec/v*.md) are immutable and carry
+     inline font-family:var(--mono). Keep this alias so they render in
+     Geist Mono. */
+  --mono: var(--ec-font-mono);
+}

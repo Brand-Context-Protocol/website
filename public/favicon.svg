@@ -1,13 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Brand Context Protocol">
-  <rect width="512" height="512" rx="80" fill="#C03614" />
+  <rect width="512" height="512" rx="112" fill="#FF4F00" />
   <g fill="#FFFFFF">
-    <circle cx="160" cy="148" r="34" />
-    <circle cx="256" cy="148" r="34" />
-    <circle cx="352" cy="148" r="34" />
-    <circle cx="160" cy="256" r="34" />
-    <circle cx="256" cy="256" r="34" />
-    <circle cx="160" cy="364" r="34" />
-    <circle cx="256" cy="364" r="34" />
-    <circle cx="352" cy="364" r="34" />
+    <rect x="200" y="96" width="112" height="112" rx="10" />
+    <rect x="236" y="208" width="40" height="64" />
+    <rect x="128" y="252" width="256" height="40" />
+    <rect x="128" y="272" width="40" height="48" />
+    <rect x="344" y="272" width="40" height="48" />
+    <rect x="236" y="272" width="40" height="48" />
+    <rect x="100" y="320" width="96" height="96" rx="10" />
+    <rect x="208" y="320" width="96" height="96" rx="10" />
+    <rect x="316" y="320" width="96" height="96" rx="10" />
   </g>
 </svg>
