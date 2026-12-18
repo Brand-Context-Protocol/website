@@ -1,0 +1,150 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const references = [
+    {
+        title: "Specification & Versions",
+        body: "The normative text for BCP 2.0.1, with dated change logs and every earlier published version kept at its original URL.",
+        links: [
+            { label: "Read BCP v2.0.1", href: "/spec/v2.0.1/", meta: "/spec/v2.0.1/" },
+            { label: "Version history", href: "/spec/versions/", meta: "/spec/versions/" },
+        ],
+    },
+    {
+        title: "JSON Schemas & Validator",
+        body: "Schemas for 2.0 frontmatter, claims blocks, and delivery, plus a reference validator that checks structure and delivery consistency.",
+        links: [
+            { label: "Schema reference", href: "/schema/", meta: "/schema/" },
+            { label: "Source and examples", href: "https://github.com/Brand-Context-Protocol/spec", meta: "GitHub" },
+        ],
+    },
+    {
+        title: "Registry Verification & Key Lifecycle",
+        body: "Check a signed Registry file yourself: compare the SHA-256 digest, select the key by kid, and verify the Ed25519 signature over the exact bytes.",
+        links: [
+            { label: "Verification procedure", href: "/registry-verification/", meta: "/registry-verification/" },
+            { label: "Signing-key lifecycle", href: "/registry-key-lifecycle/", meta: "/registry-key-lifecycle/" },
+        ],
+    },
+    {
+        title: "Authoring & Reference Registry",
+        body: "Write a BCP by hand, with the public authoring prompt, or through Encoded Brands' hosted Encoder and Registry. The services are optional.",
+        links: [
+            { label: "Start at encodedbrands.ai", href: "https://encodedbrands.ai", meta: "encodedbrands.ai" },
+            { label: "Public authoring prompt", href: "https://encodedbrands.ai/bcp-authoring-prompt.md", meta: ".md" },
+            { label: "Reference Registry", href: "https://registry.encodedbrands.ai/", meta: "registry.encodedbrands.ai" },
+        ],
+    },
+];
+
+const packageFiles = ["voice.md", "values.md", "boundaries.md", "claims.md", "representation.md", "visual.md", "onboarding.md"];
+---
+<Layout
+    title="Home"
+    description="Brand Context Protocol (BCP) is an open standard for publishing machine-readable brand identity, voice, and rules for AI agents."
+    wide={true}
+>
+    <section class="ec-hero" aria-labelledby="hero-title">
+        <div class="ec-wrap ec-hero-inner">
+            <p class="ec-mono ec-hero-meta"><span>BCP v2.0.1</span><span>CC BY 4.0 / MIT</span></p>
+            <h1 id="hero-title">Brand Context Protocol</h1>
+            <p class="ec-hero-lead">
+                AI agents generate content about your brand every day. Without a machine-readable source of truth, they guess. BCP gives them the answer.
+            </p>
+            <div class="ec-hero-actions">
+                <a class="ec-btn ec-btn-primary" href="/spec/v2.0.1/">Read v2.0.1 spec <span class="ec-arrow" aria-hidden="true">→</span></a>
+                <a class="ec-btn ec-btn-inverse" href="/schema/">JSON Schemas</a>
+                <a class="ec-hero-link" href="https://github.com/Brand-Context-Protocol/spec">GitHub ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="ec-shell" aria-labelledby="discovery-title">
+        <div class="ec-wrap">
+            <div class="ec-section-head">
+                <p class="ec-mono ec-section-label">Discovery</p>
+                <h2 class="ec-section-title" id="discovery-title">One file at a well-known location on your domain.</h2>
+            </div>
+            <div class="ec-split">
+                <div class="ec-prose">
+                    <p>
+                        Publish a discovery document at <code>/.well-known/brand.md</code> on your domain. It can contain your complete self-hosted BCP or point to a canonical Registry package. Agents, platforms, and tools follow the same domain-first discovery path in either case.
+                    </p>
+                    <p>
+                        BCP 2.0.1 is the current specification for new packages. It requires one root and seven daughter files, including onboarding, and records source coverage and claim use separately from evidence and brand approval.
+                    </p>
+                    <ul class="ec-facts">
+                        <li><span class="ec-mono">Core package</span><span>Root <code>brand.md</code> plus <code>voice</code>, <code>values</code>, <code>boundaries</code>, <code>claims</code>, <code>representation</code>, <code>visual</code>, and <code>onboarding</code>.</span></li>
+                        <li><span class="ec-mono">1.x packages</span><span>Existing 1.x publications keep their original bytes and versions until an authorized migration publishes a new revision.</span></li>
+                        <li><span class="ec-mono">Protocol</span><span>An open standard under CC BY 4.0, maintained by Encoded Brands. Publish it yourself from any static host, or use another conformant Registry.</span></li>
+                        <li><span class="ec-mono">Reference Registry</span><span>Encoded Brands operates an optional hosted Registry at <code>registry.encodedbrands.ai</code>. It signs immutable canonical packages at publication, verifies them on reads, and serves them over MCP.</span></li>
+                    </ul>
+                </div>
+
+                <figure class="bd-file" aria-label="Example BCP 2.0.1 root file and package map">
+                    <div class="bd-file-head">
+                        <span class="bd-file-name"><span class="bd-file-dot" aria-hidden="true"></span>brand.md</span>
+                        <span class="bd-file-path">brandcontextprotocol.dev/.well-known/brand.md</span>
+                    </div>
+<pre class="bd-file-pre"><code><span class="pun">---</span>
+<span class="key">bcp_version</span><span class="pun">:</span> <span class="str">"2.0.1"</span>
+<span class="key">file_type</span><span class="pun">:</span> <span class="val">root</span>
+<span class="key">brand_name</span><span class="pun">:</span> <span class="str">"Brand Context Protocol"</span>
+<span class="key">tree_version</span><span class="pun">:</span> <span class="str">"2.0.0"</span>
+<span class="key">website</span><span class="pun">:</span> <span class="str">"https://brandcontextprotocol.dev"</span>
+<span class="key">default_locale</span><span class="pun">:</span> <span class="str">"en-US"</span>
+<span class="key">publication_profile</span><span class="pun">:</span> <span class="val">registry_backed</span>
+<span class="key">registry_handle</span><span class="pun">:</span> <span class="val">brand-context-protocol</span>
+<span class="key">source_coverage</span><span class="pun">:</span>
+  <span class="key">status</span><span class="pun">:</span> <span class="val">partial</span>
+  <span class="key">sources</span><span class="pun">:</span>
+    <span class="pun">-</span> <span class="str">"https://github.com/Brand-Context-Protocol/spec/blob/main/SPEC.md"</span>
+  <span class="key">gaps</span><span class="pun">:</span>
+    <span class="pun">-</span> <span class="str">"No public adoption counts or third-party benchmark
+      metrics are verified in claims.md."</span>
+  <span class="key">research_refreshed</span><span class="pun">:</span> <span class="val">false</span>
+<span class="pun">---</span>
+
+<span class="h1"># Brand Context Protocol</span>
+<span class="com">Machine-readable brand context at a well-known location.</span></code></pre>
+                    <p class="bd-file-label">Core package · 8 files</p>
+                    <ul class="bd-file-tree">
+                        <li class="is-root">/.well-known/brand.md</li>
+                        {packageFiles.map((file) => <li>brand/{file}</li>)}
+                    </ul>
+                    <figcaption class="bd-file-foot">
+                        <span>Root + 7 daughters</span>
+                        <span>bcp_version 2.0.1</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="ec-shell" aria-labelledby="reference-title">
+        <div class="ec-wrap">
+            <div class="ec-section-head">
+                <p class="ec-mono ec-section-label">Reference</p>
+                <h2 class="ec-section-title" id="reference-title">Specification, schemas, and verification.</h2>
+            </div>
+            <div class="ec-ref-grid">
+                {references.map((card) => (
+                    <article class="ec-ref">
+                        <h3>{card.title}</h3>
+                        <p>{card.body}</p>
+                        <ul class="ec-ref-links">
+                            {card.links.map((link) => (
+                                <li>
+                                    <a href={link.href}>
+                                        <span>{link.label} <span class="ec-arrow" aria-hidden="true">→</span></span>
+                                        <span class="ec-mono">{link.meta}</span>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </article>
+                ))}
+            </div>
+        </div>
+    </section>
+</Layout>

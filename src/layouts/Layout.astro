@@ -1,6 +1,16 @@
 ---
+import "../styles/tokens.css";
 import "../styles/global.css";
+
+interface Props {
+    title?: string;
+    description?: string;
+    wide?: boolean;
+    frontmatter?: Record<string, unknown>;
+}
+
 const metadata = Astro.props.frontmatter ?? Astro.props;
+const wide = Boolean(Astro.props.wide ?? metadata.wide);
 const { title = "Brand Context Protocol", description = "The open specification for machine-readable brand context." } = metadata;
 const canonicalPath = Astro.url.pathname === "/" ? "/" : `${Astro.url.pathname.replace(/\/$/, "")}/`;
 const canonical = new URL(canonicalPath, Astro.site ?? Astro.url.origin).href;
@@ -8,6 +18,14 @@ const pageTitle = title === "Home" ? "Brand Context Protocol" : `${title} | Bran
 const noIndex = title === "Not Found";
 const publisher = { "@type": "Organization", "@id": "https://encodedbrands.ai/#organization", name: "Encoded Brands", legalName: "Estuary Group LLC", url: "https://encodedbrands.ai/" };
 const specVersion = Astro.url.pathname.match(/\/spec\/v([^/]+)/)?.[1];
+const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const navItems = [
+    { label: "Spec", href: "/spec/", active: path.startsWith("/spec/") && !path.startsWith("/spec/versions/") },
+    { label: "Schema", href: "/schema/", active: path.startsWith("/schema/") },
+    { label: "Verify", href: "/registry-verification/", active: path.startsWith("/registry-verification/") || path.startsWith("/registry-key-lifecycle/") },
+    { label: "Versions", href: "/spec/versions/", active: path.startsWith("/spec/versions/") },
+    { label: "GitHub", href: "https://github.com/Brand-Context-Protocol/spec", external: true, active: false },
+];
 const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -52,25 +70,115 @@ const structuredData = {
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
-    <nav>
-        <a href="/">[ Home ]</a>
-        <a href="/spec/">[ Spec ]</a>
-        <a href="/schema/">[ Schema ]</a>
-        <a href="/registry-verification/">[ Verify Registry ]</a>
-        <a href="https://registry.encodedbrands.ai/">[ Registry ]</a>
-        <a href="/spec/versions/">[ Versions ]</a>
-        <a href="https://github.com/Brand-Context-Protocol/spec">[ GitHub ]</a>
-    </nav>
-    <main>
-        <slot />
-    </main>
-    <footer>
-        &copy; 2026 &middot; BCP is an open standard maintained by Encoded Brands.
-        <br/><br/>
-        <a href="https://github.com/Brand-Context-Protocol/spec" style="color:inherit">Source on GitHub</a> &middot; <a href="https://encodedbrands.ai" style="color:inherit">encodedbrands.ai</a> &middot; <a href="/registry-verification/" style="color:inherit">Verify the Reference Registry</a> &middot; <a href="https://smithery.ai/servers/encodedbrands/bcp-registry" style="color:inherit">Smithery Record</a>
-    </footer>
+    <div class="ec-page">
+        <a class="ec-skip" href="#main">Skip to content</a>
+        <header class="ec-nav" data-nav>
+            <div class="ec-nav-brand">
+                <a class="ec-wordmark" href="/" aria-label="Brand Context Protocol home">Brand Context Protocol</a>
+                <span class="ec-chip" title="Current specification version">v2.0.1</span>
+            </div>
+            <nav class="ec-nav-links" id="site-nav" aria-label="Primary" data-nav-links>
+                {navItems.map((item) => (
+                    <a
+                        class="ec-nav-link"
+                        href={item.href}
+                        aria-current={item.active ? "page" : undefined}
+                        rel={item.external ? "noopener" : undefined}
+                    >
+                        {item.label}{item.external && <span class="ec-ext" aria-hidden="true">↗</span>}
+                    </a>
+                ))}
+                <a class="ec-btn ec-btn-primary ec-nav-drawer-cta" href="/spec/v2.0.1/">Read spec</a>
+            </nav>
+            <div class="ec-nav-actions">
+                <a class="ec-btn ec-btn-primary ec-nav-cta" href="/spec/v2.0.1/">Read spec</a>
+                <button class="ec-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-nav-toggle>
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </header>
+
+        <main id="main" class="ec-main">
+            {wide ? (
+                <slot />
+            ) : (
+                <div class="ec-shell ec-shell-doc">
+                    <article class="bcp-doc">
+                        <slot />
+                    </article>
+                </div>
+            )}
+        </main>
+
+        <footer class="ec-foot">
+            <div class="ec-wrap ec-foot-inner">
+                <div class="ec-foot-grid">
+                    <div class="ec-foot-intro">
+                        <p class="ec-foot-title">Brand Context Protocol</p>
+                        <p>An open specification for machine-readable brand context at <code>/.well-known/brand.md</code>. Spec text CC BY 4.0. Schema and code MIT.</p>
+                    </div>
+                    <div class="ec-foot-col">
+                        <h2>Specification</h2>
+                        <ul>
+                            <li><a href="/spec/v2.0.1/">BCP v2.0.1</a></li>
+                            <li><a href="/spec/versions/">All versions</a></li>
+                            <li><a href="/schema/">JSON Schemas</a></li>
+                            <li><a href="https://github.com/Brand-Context-Protocol/spec">Source on GitHub</a></li>
+                        </ul>
+                    </div>
+                    <div class="ec-foot-col">
+                        <h2>Developers</h2>
+                        <ul>
+                            <li><a href="/.well-known/brand.md">/.well-known/brand.md</a></li>
+                            <li><a href="/llms.txt">/llms.txt</a></li>
+                            <li><a href="/registry-verification/">Verify the Reference Registry</a></li>
+                            <li><a href="/registry-key-lifecycle/">Registry key lifecycle</a></li>
+                        </ul>
+                    </div>
+                    <div class="ec-foot-col">
+                        <h2>Protocol &amp; Maintenance</h2>
+                        <ul>
+                            <li><a href="https://encodedbrands.ai">encodedbrands.ai</a></li>
+                            <li><a href="https://registry.encodedbrands.ai/">Reference Registry</a></li>
+                            <li><a href="https://smithery.ai/servers/encodedbrands/bcp-registry">Smithery Record</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="ec-foot-bottom">
+                    <span>&copy; 2026 &middot; BCP is an open standard maintained by Encoded Brands.</span>
+                    <span>Current spec v2.0.1</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script is:inline>
+        (() => {
+            const toggle = document.querySelector("[data-nav-toggle]");
+            const links = document.querySelector("[data-nav-links]");
+            if (!toggle || !links) return;
+            const narrow = window.matchMedia("(max-width: 960px)");
+            const setOpen = (open) => {
+                toggle.setAttribute("aria-expanded", String(open));
+                toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+                links.hidden = narrow.matches && !open;
+            };
+            setOpen(false);
+            toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+                    setOpen(false);
+                    toggle.focus();
+                }
+            });
+            document.addEventListener("click", (event) => {
+                if (toggle.getAttribute("aria-expanded") === "true" && !event.target.closest("[data-nav]")) setOpen(false);
+            });
+            narrow.addEventListener("change", () => setOpen(false));
+        })();
+    </script>
 </body>
 </html>
