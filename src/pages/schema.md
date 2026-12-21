@@ -8,11 +8,12 @@ description: JSON Schemas for validating Brand Context Protocol files and buildi
 
 Machine-readable JSON Schemas for validating BCP files. Served with `Content-Type: application/schema+json` to enable automated tooling.
 
-## BCP 2.0 schemas and validator
+## BCP 2.x schemas and validator
 
-- [2.0 frontmatter](/schema/2.0/frontmatter.schema.json) — exact protocol version, source coverage and file metadata.
+- [2.0 frontmatter](/schema/2.0/frontmatter.schema.json) — exact protocol version (`2.0.0`, `2.0.1`, `2.1.0`), source coverage and file metadata.
 - [2.0 claims blocks](/schema/2.0/claims.schema.json) — independent use, evidence and brand-approval statuses.
 - [2.0 delivery](/schema/2.0/delivery.schema.json) — response scope, exact requested-file identity and integrity scope.
+- [2.1 audio blocks](/schema/2.0/audio.schema.json) — optional audio identity (`sonic_logos`, `voiceover_and_agents`, `music_direction`, `sound_effects`, `rights_and_limits`), verified HTTPS asset pointers, and vendor-neutral AI voice pointers.
 - [Reference validator download](/validator/bcp-2.0.0.tgz) — extract, run `npm install --ignore-scripts`, then `npm test` or `npm run validate -- package files.json`.
 - [2.0 migration mapping](/spec/migrations/1.x-to-2.0/) — preserve ownership, editorial content, evidence dates and historical signatures.
 - [Independent example and conformance tests](https://github.com/Brand-Context-Protocol/spec/tree/main/examples/2.0) — no Encoded account or domain required.

@@ -57,11 +57,21 @@ jobs:
 
           spec_headers=$(curl -sS -D - -o /dev/null https://brandcontextprotocol.dev/spec/)
           echo "$spec_headers" | head -n 1 | grep -q "302" || { echo "Expected 302 on /spec/"; echo "$spec_headers"; exit 1; }
-          echo "$spec_headers" | grep -iq "^location: .*\/spec\/v2\.0\.1\/" || { echo "Expected /spec/v2.0.1/ Location header"; echo "$spec_headers"; exit 1; }
+          echo "$spec_headers" | grep -iq "^location: .*\/spec\/v2\.1\.0\/" || { echo "Expected /spec/v2.1.0/ Location header"; echo "$spec_headers"; exit 1; }
+
+          v210_code=$(curl -sS -o /dev/null -w "%{http_code}" https://brandcontextprotocol.dev/spec/v2.1.0/)
+          test "$v210_code" = "200" || { echo "Expected 200 on /spec/v2.1.0/, got $v210_code"; exit 1; }
+
+          v201_code=$(curl -sS -o /dev/null -w "%{http_code}" https://brandcontextprotocol.dev/spec/v2.0.1/)
+          test "$v201_code" = "200" || { echo "Expected 200 on /spec/v2.0.1/, got $v201_code"; exit 1; }
 
           schema_headers=$(curl -sS -D - -o /dev/null https://brandcontextprotocol.dev/schema/2.0/frontmatter.schema.json)
           echo "$schema_headers" | head -n 1 | grep -q "200" || { echo "Expected 200 on /schema/2.0/frontmatter.schema.json"; echo "$schema_headers"; exit 1; }
           echo "$schema_headers" | grep -iq "^content-type: .*application/schema+json" || { echo "Expected application/schema+json Content-Type"; echo "$schema_headers"; exit 1; }
+
+          audio_schema_headers=$(curl -sS -D - -o /dev/null https://brandcontextprotocol.dev/schema/2.0/audio.schema.json)
+          echo "$audio_schema_headers" | head -n 1 | grep -q "200" || { echo "Expected 200 on /schema/2.0/audio.schema.json"; echo "$audio_schema_headers"; exit 1; }
+          echo "$audio_schema_headers" | grep -iq "^content-type: .*application/schema+json" || { echo "Expected application/schema+json Content-Type on audio.schema.json"; echo "$audio_schema_headers"; exit 1; }
 
           bcp_body=$(curl -fsS https://brandcontextprotocol.dev/.well-known/brand.md)
           echo "$bcp_body" | grep -q 'bcp_version: "2.0.1"' || { echo "Expected bcp_version 2.0.1 in /.well-known/brand.md"; exit 1; }
