@@ -4,15 +4,15 @@ import Layout from "../layouts/Layout.astro";
 const references = [
     {
         title: "Specification & Versions",
-        body: "The normative text for BCP 2.0.1, with dated change logs and every earlier published version kept at its original URL.",
+        body: "The normative text for BCP 2.1.0, with dated change logs and every earlier published version kept at its original URL.",
         links: [
-            { label: "Read BCP v2.0.1", href: "/spec/v2.0.1/", meta: "/spec/v2.0.1/" },
+            { label: "Read BCP v2.1.0", href: "/spec/v2.1.0/", meta: "/spec/v2.1.0/" },
             { label: "Version history", href: "/spec/versions/", meta: "/spec/versions/" },
         ],
     },
     {
         title: "JSON Schemas & Validator",
-        body: "Schemas for 2.0 frontmatter, claims blocks, and delivery, plus a reference validator that checks structure and delivery consistency.",
+        body: "Schemas for frontmatter, claims blocks, delivery, and optional audio identity, plus a reference validator that checks structure and delivery consistency.",
         links: [
             { label: "Schema reference", href: "/schema/", meta: "/schema/" },
             { label: "Source and examples", href: "https://github.com/Brand-Context-Protocol/spec", meta: "GitHub" },
@@ -46,13 +46,13 @@ const packageFiles = ["voice.md", "values.md", "boundaries.md", "claims.md", "re
 >
     <section class="ec-hero" aria-labelledby="hero-title">
         <div class="ec-wrap ec-hero-inner">
-            <p class="ec-mono ec-hero-meta"><span>BCP v2.0.1</span><span>CC BY 4.0 / MIT</span></p>
+            <p class="ec-mono ec-hero-meta"><span>BCP v2.1.0</span><span>CC BY 4.0 / MIT</span></p>
             <h1 id="hero-title">Brand Context Protocol</h1>
             <p class="ec-hero-lead">
                 AI agents generate content about your brand every day. Without a machine-readable source of truth, they guess. BCP gives them the answer.
             </p>
             <div class="ec-hero-actions">
-                <a class="ec-btn ec-btn-primary" href="/spec/v2.0.1/">Read v2.0.1 spec <span class="ec-arrow" aria-hidden="true">→</span></a>
+                <a class="ec-btn ec-btn-primary" href="/spec/v2.1.0/">Read v2.1.0 spec <span class="ec-arrow" aria-hidden="true">→</span></a>
                 <a class="ec-btn ec-btn-inverse" href="/schema/">JSON Schemas</a>
                 <a class="ec-hero-link" href="https://github.com/Brand-Context-Protocol/spec">GitHub ↗</a>
             </div>
@@ -71,23 +71,23 @@ const packageFiles = ["voice.md", "values.md", "boundaries.md", "claims.md", "re
                         Publish a discovery document at <code>/.well-known/brand.md</code> on your domain. It can contain your complete self-hosted BCP or point to a canonical Registry package. Agents, platforms, and tools follow the same domain-first discovery path in either case.
                     </p>
                     <p>
-                        BCP 2.0.1 is the current specification for new packages. It requires one root and seven daughter files, including onboarding, and records source coverage and claim use separately from evidence and brand approval.
+                        BCP 2.1.0 is the current specification for new packages. It keeps the eight required core files (one root and seven daughters, including onboarding), adds optional <code>audio.md</code> for sonic and spoken identity, and keeps existing 2.0.x packages valid.
                     </p>
                     <ul class="ec-facts">
-                        <li><span class="ec-mono">Core package</span><span>Root <code>brand.md</code> plus <code>voice</code>, <code>values</code>, <code>boundaries</code>, <code>claims</code>, <code>representation</code>, <code>visual</code>, and <code>onboarding</code>.</span></li>
-                        <li><span class="ec-mono">1.x packages</span><span>Existing 1.x publications keep their original bytes and versions until an authorized migration publishes a new revision.</span></li>
+                        <li><span class="ec-mono">Core package</span><span>Root <code>brand.md</code> plus <code>voice</code>, <code>values</code>, <code>boundaries</code>, <code>claims</code>, <code>representation</code>, <code>visual</code>, and <code>onboarding</code>. Optional extensions include <code>audio.md</code>.</span></li>
+                        <li><span class="ec-mono">1.x &amp; 2.0.x</span><span>Existing 1.x and 2.0.x publications keep their original bytes and versions until an authorized migration publishes a new revision.</span></li>
                         <li><span class="ec-mono">Protocol</span><span>An open standard under CC BY 4.0, maintained by Encoded Brands. Publish it yourself from any static host, or use another conformant Registry.</span></li>
                         <li><span class="ec-mono">Reference Registry</span><span>Encoded Brands operates an optional hosted Registry at <code>registry.encodedbrands.ai</code>. It signs immutable canonical packages at publication, verifies them on reads, and serves them over MCP.</span></li>
                     </ul>
                 </div>
 
-                <figure class="bd-file" aria-label="Example BCP 2.0.1 root file and package map">
+                <figure class="bd-file" aria-label="Example BCP 2.1.0 root file and package map">
                     <div class="bd-file-head">
                         <span class="bd-file-name"><span class="bd-file-dot" aria-hidden="true"></span>brand.md</span>
                         <span class="bd-file-path">brandcontextprotocol.dev/.well-known/brand.md</span>
                     </div>
 <pre class="bd-file-pre"><code><span class="pun">---</span>
-<span class="key">bcp_version</span><span class="pun">:</span> <span class="str">"2.0.1"</span>
+<span class="key">bcp_version</span><span class="pun">:</span> <span class="str">"2.1.0"</span>
 <span class="key">file_type</span><span class="pun">:</span> <span class="val">root</span>
 <span class="key">brand_name</span><span class="pun">:</span> <span class="str">"Brand Context Protocol"</span>
 <span class="key">tree_version</span><span class="pun">:</span> <span class="str">"2.0.0"</span>
@@ -114,7 +114,7 @@ const packageFiles = ["voice.md", "values.md", "boundaries.md", "claims.md", "re
                     </ul>
                     <figcaption class="bd-file-foot">
                         <span>Root + 7 daughters</span>
-                        <span>bcp_version 2.0.1</span>
+                        <span>bcp_version 2.1.0</span>
                     </figcaption>
                 </figure>
             </div>
